@@ -33,7 +33,25 @@ WORKER_PACKAGE_CHANGED=$(npx lerna changed --parseable | grep -c packages/web-wo
 # increment package version numbers
 if [ -z "${RETRY_PUBLISH:-}" ]; then
   # ensure we don't use legacy peer deps when bumping versions (https://github.com/nrwl/nx/issues/22066)
-  npm_config_legacy_peer_deps=false npx lerna version "$VERSION" --no-push
+  # bump versions but don't commit or tag yet, so the lockfile can be regenerated first
+  npm_config_legacy_peer_deps=false npx lerna version "$VERSION" --no-push --no-git-tag-version --yes
+
+  # lerna regenerates package-lock.json while the node_modules created by "npm ci" is present, which makes
+  # npm prune packages that are only reached through peer dependencies. The resulting lockfile is rejected
+  # by "npm ci" (e.g. "Missing: @types/node@x.y.z from lock file"), so regenerate it with node_modules
+  # moved aside to keep it complete.
+  mv node_modules ../node_modules.release-hold
+  git checkout -- package-lock.json
+  npm_config_legacy_peer_deps=false npm install --package-lock-only --ignore-scripts
+  mv ../node_modules.release-hold node_modules
+
+  # fail before anything is committed or pushed if the lockfile cannot be installed
+  npm ci --dry-run --ignore-scripts
+
+  NEW_VERSION=$(node -p "require('./lerna.json').version")
+  git add -u
+  git commit -m "v$NEW_VERSION"
+  git tag -a "v$NEW_VERSION" -m "v$NEW_VERSION"
 fi
 
 # build packages
