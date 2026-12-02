@@ -1,6 +1,6 @@
 {
   "name": "@bugsnag/plugin-react-navigation",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "main": "react-navigation.js",
   "description": "@bugsnag/react-native plugin to update context and leave breadcrumb when the screen changes",
   "homepage": "https://www.bugsnag.com/",
@@ -21,21 +21,18 @@
   "types": "types/bugsnag-plugin-react-navigation.d.ts",
   "author": "Bugsnag",
   "license": "MIT",
+  "dependencies": {
+    "@bugsnag/core": "^9.0.0"
+  },
   "devDependencies": {
-    "@bugsnag/core": "^9.0.0",
-    "@react-navigation/native": "^5.7.3",
-    "@types/react": "^16.9.49",
-    "@types/react-test-renderer": "^16.9.3",
-    "react": "^16.13.1",
-    "react-test-renderer": "^16.13.1"
+    "@react-navigation/native": "^7.5.2",
+    "@types/react": "^18.3.0",
+    "@types/react-test-renderer": "^18.3.0",
+    "react": "^18.3.1",
+    "react-native": "^0.76.9",
+    "react-test-renderer": "^18.3.1"
   },
   "peerDependencies": {
-    "@bugsnag/core": "^9.0.0",
     "@react-navigation/native": "^5.0 || ^6.0 || ^7.0"
-  },
-  "peerDependenciesMeta": {
-    "@bugsnag/core": {
-      "optional": true
-    }
   }
 }
