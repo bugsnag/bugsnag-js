@@ -4,6 +4,7 @@
 
 ### Added
 
+- (node) Add type definitions for `Bugsnag.getPlugin('contextualize')` and `Bugsnag.getPlugin('intercept')`, so they no longer return `any` and need no cast
 - (react-native) Add support for React Native 0.85, 0.86, 0.87 and 0.88 [#2857] (https://github.com/bugsnag/bugsnag-js/pull/2857)
 
 ### Fixed
