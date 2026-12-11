@@ -162,17 +162,24 @@
       "js-yaml": "4.3.1"
     },
     "piscina": "^4.9.3",
-    "http-proxy-middleware": "^3.0.7",
+    "http-proxy-middleware": "^3.0.11",
     "webpack-dev-server": {
-      "http-proxy-middleware": "^3.0.7"
+      "http-proxy-middleware": "^3.0.11"
     },
     "sigstore": "^4.1.1",
-    "tar": "^7.5.16",
+    "tar": "^8.0.2",
+    "node-gyp": "^13.2.0",
     "follow-redirects": "^1.16.1",
     "@verdaccio/config": {
       "js-yaml": "^5.4.1"
     },
-    "image-size": "^2.0.3"
+    "image-size": "^2.0.3",
+    "websocket-driver": "^0.8.3",
+    "cross-spawn@^6": "^6.0.8",
+    "cross-spawn@^7": "^7.1.1",
+    "glob@^13": "^14.0.6",
+    "terser": "^5.51.3",
+    "css-what": "^8.1.0"
   },
   "workspaces": [
     "packages/*"
