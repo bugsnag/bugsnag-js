@@ -437,6 +437,55 @@ describe('@bugsnag/core/event', () => {
           type: expect.any(String)
         }))
     })
+
+    it('handles an error that is its own cause', () => {
+      const err = new Error('I am the error')
+      // @ts-ignore
+      err.cause = err
+      // @ts-ignore
+      const event = Event.create(err, true, undefined, 'notify()', 0)
+
+      expect(event.errors.length).toBe(1)
+      expect(event.errors[0]).toEqual(
+        expect.objectContaining({
+          errorClass: 'Error',
+          errorMessage: 'I am the error'
+        }))
+    })
+
+    it('handles a cyclic cause chain', () => {
+      const a = new Error('a')
+      const b = new Error('b')
+      const c = new Error('c')
+      // @ts-ignore
+      a.cause = b
+      // @ts-ignore
+      b.cause = c
+      // @ts-ignore
+      c.cause = a
+      // @ts-ignore
+      const event = Event.create(a, true, undefined, 'notify()', 0)
+
+      expect(event.errors.length).toBe(3)
+      expect(event.errors.map(error => error.errorMessage)).toEqual(['a', 'b', 'c'])
+    })
+
+    it('handles a cause chain that loops back to an intermediate error', () => {
+      const a = new Error('a')
+      const b = new Error('b')
+      const c = new Error('c')
+      // @ts-ignore
+      a.cause = b
+      // @ts-ignore
+      b.cause = c
+      // @ts-ignore
+      c.cause = b
+      // @ts-ignore
+      const event = Event.create(a, true, undefined, 'notify()', 0)
+
+      expect(event.errors.length).toBe(3)
+      expect(event.errors.map(error => error.errorMessage)).toEqual(['a', 'b', 'c'])
+    })
   })
 
   describe('event.setTraceCorrelation()', () => {
