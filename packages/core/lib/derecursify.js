@@ -44,7 +44,8 @@ module.exports = function (data) {
     }
 
     if (obj instanceof Date) {
-      return obj.toISOString()
+      // toISOString() throws a RangeError for an invalid date; use null, as JSON.stringify does
+      return isNaN(obj.getTime()) ? null : obj.toISOString()
     }
 
     if (seen.includes(obj)) {
