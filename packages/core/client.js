@@ -353,9 +353,13 @@ class Client {
 
       if (this._isBreadcrumbTypeEnabled('error')) {
         // only leave a crumb for the error if actually got sent
-        Client.prototype.leaveBreadcrumb.call(this, event.errors[0].errorClass, {
-          errorClass: event.errors[0].errorClass,
-          errorMessage: event.errors[0].errorMessage,
+        const error = event.errors[0]
+        // leaveBreadcrumb() discards breadcrumbs without a message, so fall back
+        // to a generic name to ensure a crumb is left for errors with no errorClass
+        const message = typeof error.errorClass === 'string' && error.errorClass ? error.errorClass : 'Error'
+        Client.prototype.leaveBreadcrumb.call(this, message, {
+          errorClass: error.errorClass,
+          errorMessage: error.errorMessage,
           severity: event.severity
         }, 'error')
       }

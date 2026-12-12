@@ -428,6 +428,41 @@ describe('@bugsnag/core/client', () => {
       expect(payloads[0].events[0].breadcrumbs).toHaveLength(0)
     })
 
+    it('leaves a breadcrumb of the error when the error has an empty name', () => {
+      const payloads: any[] = []
+      const client = new Client({ apiKey: 'API_KEY_YEAH' })
+      client._setDelivery(client => ({ sendEvent: (payload) => payloads.push(payload), sendSession: () => {} }))
+      const error = new Error('foobar')
+      error.name = ''
+      client.notify(error)
+
+      // the event is still sent with an empty errorClass
+      expect(payloads).toHaveLength(1)
+      expect(payloads[0].events[0].errors[0].errorClass).toBe('')
+
+      expect(client._breadcrumbs).toHaveLength(1)
+      expect(client._breadcrumbs[0].type).toBe('error')
+      expect(client._breadcrumbs[0].message).toBe('Error')
+      expect(client._breadcrumbs[0].metadata).toEqual({ errorClass: '', errorMessage: 'foobar', severity: 'warning' })
+    })
+
+    it.each([
+      ['an empty string', ''],
+      ['undefined', undefined],
+      ['null', null]
+    ])('leaves a breadcrumb of the error when an onError callback sets the errorClass to %s', (_description, errorClass) => {
+      const payloads: any[] = []
+      const client = new Client({ apiKey: 'API_KEY_YEAH' })
+      client._setDelivery(client => ({ sendEvent: (payload) => payloads.push(payload), sendSession: () => {} }))
+      client.notify(new Error('foobar'), (event) => { event.errors[0].errorClass = errorClass })
+
+      expect(payloads).toHaveLength(1)
+      expect(client._breadcrumbs).toHaveLength(1)
+      expect(client._breadcrumbs[0].type).toBe('error')
+      expect(client._breadcrumbs[0].message).toBe('Error')
+      expect(client._breadcrumbs[0].metadata).toEqual({ errorClass, errorMessage: 'foobar', severity: 'warning' })
+    })
+
     it('doesn’t modify global client.metadata when using addMetadata() method', () => {
       const client = new Client({ apiKey: 'API_KEY_YEAH' })
       client.addMetadata('foo', 'bar', [1, 2, 3])
