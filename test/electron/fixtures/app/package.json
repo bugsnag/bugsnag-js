@@ -31,6 +31,11 @@
     "forge": "./forge.config.js"
   },
   "overrides": {
-    "http-cache-semantics": "^4.3.0"
+    "http-cache-semantics": "^4.3.0",
+    "websocket-driver": "^0.8.3",
+    "cross-spawn@^6": "^6.0.8",
+    "cross-spawn@^7": "^7.1.1",
+    "terser": "^5.51.3",
+    "http-proxy-middleware": "^2.0.12"
   }
 }
