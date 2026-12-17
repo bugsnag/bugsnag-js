@@ -27,7 +27,7 @@
     "glob": "^7.1.6",
     "plist": "^3.0.1",
     "prompts": "^2.4.0",
-    "semver": "^7.5.4",
+    "semver": "^7.8.6",
     "xcode": "^3.0.1"
   },
   "devDependencies": {
