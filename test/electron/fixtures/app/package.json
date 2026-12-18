@@ -32,6 +32,13 @@
   },
   "overrides": {
     "http-cache-semantics": "^4.3.0",
-    "minimatch@^9": "^11.0.1"
+    "minimatch@^9": "^11.0.1",
+    "websocket-driver": "^0.8.3",
+    "cross-spawn@^6": "^6.0.8",
+    "cross-spawn@^7": "^7.1.1",
+    "terser": "^5.51.3",
+    "http-proxy-middleware": "^2.0.12",
+    "semver@^5": "^5.7.3",
+    "semver@^6": "^6.3.2"
   }
 }
