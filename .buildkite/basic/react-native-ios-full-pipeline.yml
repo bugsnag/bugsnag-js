@@ -36,14 +36,14 @@ steps:
               - "0.80"
               - "0.81"
             node:
-              - "22"
+              - "24"
           adjustments:
             - with:
                 reactnative: "0.68"
-                node: "22"
+                node: "24"
             - with:
                 reactnative: "0.69"
-                node: "22"
+                node: "24"
         retry:
           automatic:
             - exit_status: "*"
@@ -55,7 +55,7 @@ steps:
         agents:
           queue: "macos-15"
         env:
-          NODE_VERSION: "22"
+          NODE_VERSION: "24"
           RN_VERSION: "{{matrix.reactnative}}"
           RCT_NEW_ARCH_ENABLED: "1"
           BUILD_IOS: "true"

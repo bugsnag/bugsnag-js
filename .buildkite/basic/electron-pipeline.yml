@@ -24,7 +24,7 @@ steps:
             - "^32.0.0" # EOL 04-03-2025
             - "^30.0.0" # EOL 15-10-2024
           node_version:
-            - "22"
+            - "24"
       commands:
         - echo "Running on Node `node -v`"
         - npm ci --no-audit --progress=false
