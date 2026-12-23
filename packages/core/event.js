@@ -185,11 +185,19 @@ function createBugsnagError (errorClass, errorMessage, type, stacktrace) {
 }
 
 function getCauseStack (error) {
-  if (error.cause) {
-    return [error, ...getCauseStack(error.cause)]
-  } else {
-    return [error]
+  const stack = []
+  const visited = []
+
+  // walk the cause chain iteratively, stopping as soon as an error is reached
+  // that has already been visited — a cyclic chain would otherwise be followed
+  // until the call stack overflows
+  while (error && visited.indexOf(error) === -1) {
+    stack.push(error)
+    visited.push(error)
+    error = error.cause
   }
+
+  return stack
 }
 
 // Helpers
