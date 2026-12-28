@@ -6,6 +6,11 @@ RUN if [ -f /usr/local/share/ca-certificates/zscaler-root-ca.crt ]; then cat /us
 RUN apk add --update git bash python3 make gcc g++ openssh-client curl
 
 ENV NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/zscaler-root-ca.crt
+
+# bin/release.sh regenerates package-lock.json and relies on the behaviour of this npm version.
+# Fail the build if the base image ships a different npm, so the release flow is re-checked before it changes.
+ARG EXPECTED_NPM_VERSION=10.9.7
+RUN test "$(npm --version)" = "$EXPECTED_NPM_VERSION" || (echo "Expected npm $EXPECTED_NPM_VERSION but the base image has $(npm --version); re-check bin/release.sh lockfile handling" && exit 1)
 RUN addgroup -S admins
 RUN adduser -S releaser -G admins
 
