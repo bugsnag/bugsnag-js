@@ -203,7 +203,8 @@
     },
     "@npmcli/package-json": {
       "glob": "^14.0.9"
-    }
+    },
+    "postcss-selector-parser": "^7.1.8"
   },
   "workspaces": [
     "packages/*"
