@@ -27,12 +27,12 @@ steps:
             - exit_status: "*"
               limit: 1
         matrix:
-          - "0.88"
+          - "0.84"
 
       #
       # End-to-end tests
       #
-      - label: ":bitbar: :android: RN {{matrix}} Android 15 end-to-end tests"
+      - label: ":bitbar: :android: RN {{matrix}} Android 15+ end-to-end tests"
         depends_on: "build-react-native-android-fixture-new-arch"
         timeout_in_minutes: 30
         plugins:
@@ -46,7 +46,7 @@ steps:
             command:
               - --app=/app/features/fixtures/generated/new-arch/{{matrix}}/reactnative.apk
               - --farm=bb
-              - --device=ANDROID_15
+              - --device=ANDROID_15|ANDROID_16
               - --appium-version=2.19
               - --fail-fast
               - --no-tunnel
@@ -70,4 +70,4 @@ steps:
         concurrency_group: "bitbar"
         concurrency_method: eager
         matrix:
-          - "0.88"
+          - "0.84"
