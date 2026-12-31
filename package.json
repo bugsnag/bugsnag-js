@@ -167,7 +167,7 @@
       "http-proxy-middleware": "^3.0.11"
     },
     "sigstore": "^4.1.1",
-    "tar": "^8.0.2",
+    "tar": "^8.1.9",
     "node-gyp": "^13.2.0",
     "follow-redirects": "^1.16.1",
     "@verdaccio/config": {
