@@ -204,7 +204,8 @@
     "@npmcli/package-json": {
       "glob": "^14.0.9"
     },
-    "postcss-selector-parser": "^7.1.8"
+    "postcss-selector-parser": "^7.1.8",
+    "node-forge": "^1.5.0"
   },
   "workspaces": [
     "packages/*"
