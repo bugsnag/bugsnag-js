@@ -39,6 +39,12 @@ describe('delivery: react native makeSafe', () => {
     })
   })
 
+  it('converts invalid dates to null instead of throwing', () => {
+    const result = derecursift({ when: new Date(NaN), nested: [new Date('not a date')] })
+
+    expect(result).toStrictEqual({ when: null, nested: [null] })
+  })
+
   describe('handles errors', () => {
     it('when reading properties', () => {
       const object: any = {}
